@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>길라의 판도라상자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #D4A843;
+  --gold-light: #F0C968;
+  --purple: #9B6FD4;
+  --bg: #0C0C0E;
+  --bg2: #141416;
+  --bg3: #1C1C20;
+  --border: rgba(255,255,255,0.08);
+  --text: #F0EDE8;
+  --text-muted: rgba(240,237,232,0.45);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 40%, rgba(212,168,67,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 60%, rgba(155,111,212,0.10) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-block;
+  border: 1px solid rgba(212,168,67,0.4);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  padding: 6px 16px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(36px, 7vw, 80px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  animation: fadeUp 0.8s 0.15s ease both;
+}
+
+.hero-title span { color: var(--gold); }
+
+.hero-sub {
+  font-size: clamp(14px, 2vw, 17px);
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto 44px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: #0C0C0E;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeUp 0.8s 0.45s ease both;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212,168,67,0.35);
+}
+
+.hero-btn svg { width: 18px; height: 18px; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  animation: fadeUp 1s 1s ease both;
+}
+
+.scroll-hint::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(212,168,67,0.5), transparent);
+  animation: scrollLine 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ── SECTIONS ── */
+section { padding: 80px 24px; max-width: 960px; margin: 0 auto; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 700;
+  margin-bottom: 40px;
+  line-height: 1.3;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ── SONG LIST ── */
+.songs-list { display: flex; flex-direction: column; gap: 4px; }
+
+.song-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.song-item:hover {
+  background: var(--bg3);
+  border-color: rgba(212,168,67,0.25);
+  transform: translateX(4px);
+}
+
+.song-num {
+  font-size: 12px;
+  color: var(--text-muted);
+  min-width: 24px;
+  font-weight: 400;
+}
+
+.song-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(212,168,67,0.12);
+  border: 1px solid rgba(212,168,67,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.song-item:hover .song-play { background: rgba(212,168,67,0.22); }
+
+.song-play svg { width: 14px; height: 14px; fill: var(--gold); margin-left: 2px; }
+
+.song-info { flex: 1; min-width: 0; }
+
+.song-title {
+  font-weight: 500;
+  font-size: 15px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.song-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.badge-original { background: rgba(212,168,67,0.15); color: var(--gold); border: 1px solid rgba(212,168,67,0.3); }
+.badge-jazz     { background: rgba(212,168,67,0.1);  color: #E8B84B;   border: 1px solid rgba(212,168,67,0.2); }
+.badge-citypop  { background: rgba(155,111,212,0.12); color: #C49AFF;  border: 1px solid rgba(155,111,212,0.25); }
+.badge-metal    { background: rgba(196,48,48,0.12);   color: #FF7070;  border: 1px solid rgba(196,48,48,0.25); }
+.badge-soul     { background: rgba(184,115,51,0.12);  color: #E8935A;  border: 1px solid rgba(184,115,51,0.25); }
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+
+.about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 15px; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-text strong { color: var(--text); font-weight: 500; }
+
+.about-quote {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(22px, 3.5vw, 34px);
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 32px;
+  border-left: 3px solid var(--gold);
+  color: var(--text);
+  background: var(--bg2);
+  border-radius: 0 12px 12px 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 60px 24px 40px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.footer-logo {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.footer-logo span { color: var(--gold); }
+
+footer a { color: var(--gold); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal-box {
+  position: relative;
+  width: 90%;
+  max-width: 720px;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.modal-box iframe { width: 100%; height: 100%; border: none; }
+
+.modal-close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.modal-close:hover { opacity: 1; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🎵 YouTube Channel</div>
+  <h1 class="hero-title">길라의 <span>판도라상자</span></h1>
+  <p class="hero-sub">익숙한 멜로디, 처음 느끼는 감동.<br>K-pop · J-pop · 발라드를 새로운 장르로 재해석합니다.</p>
+  <a href="https://www.youtube.com/@길라2632" target="_blank" rel="noopener" class="hero-btn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.2 3.5-6.2 3.5z"/></svg>
+    유튜브 채널 바로가기
+  </a>
+  <div class="scroll-hint">scroll</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SONGS -->
+<section class="fade-in">
+  <div class="section-label">Tracks</div>
+  <h2 class="section-title">길라의 음악들</h2>
+  <div class="songs-list">
+
+    <div class="song-item" onclick="openModal('hfwIzX8u4_Y')">
+      <span class="song-num">01</span>
+      <div class="song-play"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      <div class="song-info">
+        <div class="song-title">Bubbly (버블리)</div>
+        <div class="song-meta">자작곡 · City Pop Soul</div>
+      </div>
+      <span class="song-badge badge-original">Original</span>
+    </div>
+
+    <div class="song-item" onclick="openModal('xH1Yswpi4Ts')">
+      <span class="song-num">02</span>
+      <div class="song-play"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      <div class="song-info">
+        <div class="song-title">벼락거지</div>
+        <div class="song-meta">자작곡 · Rock Ballad</div>
+      </div>
+      <span class="song-badge badge-original">Original</span>
+    </div>
+
+    <div class="song-item" onclick="openModal('F_vZJ7cIUxI')">
+      <span class="song-num">03</span>
+      <div class="song-play"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      <div class="song-info">
+        <div class="song-title">퇴사</div>
+        <div class="song-meta">자작곡 · Metal Rock</div>
+      </div>
+      <span class="song-badge badge-metal">Metal</span>
+    </div>
+
+    <div class="song-item" onclick="openModal('-DK0PqOqvpU')">
+      <span class="song-num">04</span>
+      <div class="song-play"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      <div class="song-info">
+        <div class="song-title">내가 사면 떨어진다</div>
+        <div class="song-meta">자작곡 · Blues Rock</div>
+      </div>
+      <span class="song-badge badge-original">Original</span>
+    </div>
+
+    <div class="song-item" onclick="openModal('ibmZfIgxZ14')">
+      <span class="song-num">05</span>
+      <div class="song-play"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      <div class="song-info">
+        <div class="song-title">작은 별빛</div>
+        <div class="song-meta">자작곡 · Ballad Pop</div>
+      </div>
+      <span class="song-badge badge-original">Original</span>
+    </div>
+
+    <div class="song-item" onclick="openModal('WfR2fpZjf1M')">
+      <span class="song-num">06</span>
+      <div class="song-play"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      <div class="song-info">
+        <div class="song-title">아이유 - 마음을드려요</div>
+        <div class="song-meta">Cover · City Pop Ver.</div>
+      </div>
+      <span class="song-badge badge-citypop">City Pop</span>
+    </div>
+
+    <div class="song-item" onclick="openModal('b4znvVwpqKI')">
+      <span class="song-num">07</span>
+      <div class="song-play"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      <div class="song-info">
+        <div class="song-title">더원 - 사랑아</div>
+        <div class="song-meta">Cover · Blues Soul Ver.</div>
+      </div>
+      <span class="song-badge badge-soul">Soul</span>
+    </div>
+
+    <div class="song-item" onclick="openModal('nAnIlhQpDm4')">
+      <span class="song-num">08</span>
+      <div class="song-play"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      <div class="song-info">
+        <div class="song-title">AC/DC - TNT</div>
+        <div class="song-meta">Cover · Heavy Metal Ver.</div>
+      </div>
+      <span class="song-badge badge-metal">Metal</span>
+    </div>
+
+    <div class="song-item" onclick="openModal('m0uSZds2z7w')">
+      <span class="song-num">09</span>
+      <div class="song-play"><svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg></div>
+      <div class="song-info">
+        <div class="song-title">BTS - SWIM</div>
+        <div class="song-meta">Cover · Sea Shanty Ver.</div>
+      </div>
+      <span class="song-badge badge-jazz">Shanty</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="fade-in">
+  <div class="section-label">About</div>
+  <h2 class="section-title">길라 (Gilra) 는</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        <strong>길라의 판도라상자</strong>는 우리가 익히 알고 있는 K-pop, J-pop, 발라드를
+        전혀 다른 장르로 재해석하는 음악 채널입니다.
+      </p>
+      <p>
+        재즈, 시티팝, 메탈, 소울 — 장르의 상자를 열어 익숙한 멜로디에서
+        처음 느끼는 감동을 만들어냅니다.
+      </p>
+      <p>
+        자작곡과 커버 재해석을 함께 작업하며,
+        어떤 곡이든 새로운 세계로 탈바꿈시킬 수 있다고 믿습니다.
+      </p>
+    </div>
+    <div class="about-quote">
+      "익숙한 멜로디,<br>처음 느끼는 감동."
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">길라의 <span>판도라상자</span></div>
+  <p style="margin-bottom:10px;">
+    <a href="https://www.youtube.com/@길라2632" target="_blank" rel="noopener">YouTube @길라2632</a>
+  </p>
+  <p>© 2025 길라 (Gilra). All rights reserved.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <iframe id="modalFrame" src="" allowfullscreen allow="autoplay"></iframe>
+  </div>
+</div>
+
+<script>
+function openModal(videoId) {
+  if (videoId === 'placeholder') {
+    alert('유튜브 링크를 연결하면 여기서 바로 재생됩니다!');
+    return;
+  }
+  document.getElementById('modalFrame').src =
+    'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modal') && e.type !== 'click') return;
+  if (e && e.currentTarget === document.getElementById('modal') && e.target !== document.getElementById('modal')) return;
+  document.getElementById('modal').classList.remove('active');
+  document.getElementById('modalFrame').src = '';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
